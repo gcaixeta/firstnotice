@@ -1,0 +1,12 @@
+.form-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.active {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}

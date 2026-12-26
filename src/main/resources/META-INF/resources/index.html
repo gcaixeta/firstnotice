@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Claim application to learn Quarkus!" />
+    <title>First Notice</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="./index.js" defer></script>
+  </head>
+  <body>
+    <div>
+      <h1>First Notice</h1>
+    </div>
+    <div>
+      <form>
+        <div class="form-step active" id="form1">
+          <h2>Who is reporting?</h2>
+          <div>
+            <label for="reporter-name">Name:</label>
+            <input
+              id="reporter-name"
+              type="text"
+              name="reporterName"
+              required
+            />
+
+            <label for="reporter-email">Email:</label>
+            <input
+              id="reporter-email"
+              type="email"
+              name="reporterEmail"
+              required
+            />
+
+            <fieldset>
+              <legend>Relation to insured</legend>
+
+              <input
+                type="radio"
+                id="rel-insured"
+                name="relationToInsured"
+                value="INSURED"
+                required
+              />
+              <label for="rel-insured">Insured</label>
+
+              <input
+                type="radio"
+                id="rel-agent"
+                name="relationToInsured"
+                value="AGENT"
+                required
+              />
+              <label for="rel-agent">Agent</label>
+
+              <input
+                type="radio"
+                id="rel-other"
+                name="relationToInsured"
+                value="OTHER"
+                required
+              />
+              <label for="rel-other">Other</label>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="form-step hidden" id="form2">
+          <h2>Policy information</h2>
+
+          <div>
+            <fieldset>
+              <legend>Choose between policy number or car license plate</legend>
+
+              <input
+                type="radio"
+                id="policy-number"
+                name="policySearchType"
+                value="POLICY_NUMBER"
+                required
+              />
+              <label for="policy-number">Policy Number</label>
+
+              <input
+                type="radio"
+                id="policy-carplate"
+                name="policySearchType"
+                value="POLICY_CARPLATE"
+                required
+              />
+              <label for="policy-carplate">Car plate</label>
+            </fieldset>
+
+            <label for="policy-text">Value:</label>
+            <input
+              id="policy-text"
+              type="text"
+              name="policySearchValue"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-step hidden" id="form3">
+          <h2>What happened?</h2>
+
+          <div class="form-step">
+            <label for="lossDate">Date:</label>
+            <input id="lossDate" type="date" name="lossDate" required />
+
+            <label for="lossTime">Time:</label>
+            <input id="lossTime" type="time" name="lossTime" required />
+
+            <label for="loss-location">Where did it happen?</label>
+            <input id="loss-location" type="text" name="lossLocation" />
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="form-step hidden" id="form4">
+          <h2>People involved</h2>
+
+          <div class="form-step">
+            <h3>Vehicles plates</h3>
+            <label for="car-insured-plate">Insured:</label>
+            <input id="car-insured-plate" type="text" name="insuredPlate" />
+
+            <label for="car-other-plate">Other vehicle:</label>
+            <input id="car-other-plate" type="text" name="otherPlate" />
+          </div>
+
+          <div class="form-step">
+            <h3>People</h3>
+            <label for="insured-car-driver">Insured's car driver:</label>
+            <input
+              id="insured-car-driver"
+              type="text"
+              name="insuredCarDriver"
+            />
+
+            <label for="other-car-driver">Other's car driver:</label>
+            <input id="other-car-driver" type="text" name="otherCarDriver" />
+
+            <label for="witness">Witness:</label>
+            <input id="witness" type="text" name="witness" />
+          </div>
+        </div>
+
+        <button class="hidden" onclick="prevStep()" id="previous-button">
+          Previous
+        </button>
+        <button id="next-button" onclick="nextStep()">Next</button>
+        <button class="hidden" id="submit-button" onclick="submitNewClaim()">
+          Submit
+        </button>
+      </form>
+    </div>
+  </body>
+</html>
