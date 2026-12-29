@@ -13,7 +13,7 @@
       <h1>First Notice</h1>
     </div>
     <div>
-      <form>
+      <form id="claim-form" novalidate>
         <div class="form-step active" id="form1">
           <h2>Who is reporting?</h2>
           <div>
@@ -105,7 +105,7 @@
         <div class="form-step hidden" id="form3">
           <h2>What happened?</h2>
 
-          <div class="form-step">
+          <div>
             <label for="lossDate">Date:</label>
             <input id="lossDate" type="date" name="lossDate" required />
 
@@ -113,17 +113,27 @@
             <input id="lossTime" type="time" name="lossTime" required />
 
             <label for="loss-location">Where did it happen?</label>
-            <input id="loss-location" type="text" name="lossLocation" />
+            <input
+              id="loss-location"
+              type="text"
+              name="lossLocation"
+              required
+            />
 
             <label for="description">Description:</label>
-            <textarea id="description" name="description" rows="4"></textarea>
+            <textarea
+              id="description"
+              name="description"
+              rows="4"
+              required
+            ></textarea>
           </div>
         </div>
 
         <div class="form-step hidden" id="form4">
           <h2>People involved</h2>
 
-          <div class="form-step">
+          <div>
             <h3>Vehicles plates</h3>
             <label for="car-insured-plate">Insured:</label>
             <input id="car-insured-plate" type="text" name="insuredPlate" />
@@ -132,7 +142,7 @@
             <input id="car-other-plate" type="text" name="otherPlate" />
           </div>
 
-          <div class="form-step">
+          <div>
             <h3>People</h3>
             <label for="insured-car-driver">Insured's car driver:</label>
             <input
@@ -149,14 +159,20 @@
           </div>
         </div>
 
-        <button class="hidden" onclick="prevStep()" id="previous-button">
+        <button
+          type="button"
+          class="hidden"
+          onclick="prevStep()"
+          id="previous-button"
+        >
           Previous
         </button>
-        <button id="next-button" onclick="nextStep()">Next</button>
-        <button class="hidden" id="submit-button" onclick="submitNewClaim()">
-          Submit
+        <button type="button" id="next-button" onclick="nextStep()">
+          Next
         </button>
+        <button type="submit" class="hidden" id="submit-button">Submit</button>
       </form>
+      <p id="form-status" role="status"></p>
     </div>
   </body>
 </html>

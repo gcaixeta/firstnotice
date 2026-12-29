@@ -1,65 +1,73 @@
-let actualStep = 1;
-
-const form1 = document.querySelector("#form1");
-const form2 = document.querySelector("#form2");
-const form3 = document.querySelector("#form3");
-const form4 = document.querySelector("#form4");
+let currentStep = 0;
+const claimApi = "/api/claim";
 
 const prevButton = document.querySelector("#previous-button");
 const nextButton = document.querySelector("#next-button");
 const submitButton = document.querySelector("#submit-button");
 
-const forms = [];
-forms.push(form1);
-forms.push(form2);
-forms.push(form3);
-forms.push(form4);
+const claimForm = document.querySelector("#claim-form");
+const formStatus = document.querySelector("#form-status");
 
-console.log(`Actual step: ${actualStep}`);
+const steps = Array.from(document.querySelectorAll(".form-step"));
 
-function hide(element) {
-  element.classList.add("hidden");
+async function handleSubmit(event) {
+  event.preventDefault();
+
+  // Pressing Enter submits the form from any step: treat it as "Next".
+  if (currentStep < steps.length - 1) {
+    nextStep();
+    return;
+  }
+
+  if (!isStepValid(steps[currentStep])) return;
+
+  formStatus.textContent = "";
+
+  const data = Object.fromEntries(new FormData(claimForm));
+
+  try {
+    const res = await fetch(claimApi, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    if (!res.ok) throw new Error(`Claim API returned ${res.status}`);
+
+    const claim = await res.json();
+    console.log("Claim opened successfully:", claim);
+
+    claimForm.reset();
+    showStep(0);
+    formStatus.textContent = "Claim submitted successfully.";
+  } catch (err) {
+    console.error("Error calling claim api:", err);
+    formStatus.textContent = "Could not submit the claim. Please try again.";
+  }
 }
 
-function show(element) {
-  element.classList.remove("hidden");
+claimForm.addEventListener("submit", handleSubmit);
+
+function showStep(index) {
+  currentStep = index;
+  const lastIndex = index === steps.length - 1;
+  steps.forEach((step, i) => step.classList.toggle("hidden", i !== index));
+  prevButton.classList.toggle("hidden", index === 0);
+  nextButton.classList.toggle("hidden", lastIndex);
+  submitButton.classList.toggle("hidden", !lastIndex);
 }
 
-function changeActiveFormStep(active) {
-  console.log(`Now rendering step ${active}`);
+function isStepValid(step) {
+  const fields = [...step.querySelectorAll("input, textarea, select")];
+  return fields.every((field) => field.reportValidity());
 }
 
 function prevStep() {
-  console.log("[START] - Processing prev step. Actual step:", actualStep);
-  actualStep--;
-
-  forms[actualStep - 1].classList.remove("hidden");
-  forms[actualStep].classList.add("hidden");
-
-  if (actualStep === 3) {
-    hide(submitButton);
-    show(nextButton);
-  } else if (actualStep === 1) {
-    hide(prevButton);
-  }
-
-  console.log("[END] - Processing prev step. Actual step:", actualStep);
+  showStep(currentStep - 1);
 }
 
 function nextStep() {
-  console.log("[START] - Processing next step. Actual step:", actualStep);
-  actualStep++;
-
-  forms[actualStep - 2].classList.add("hidden");
-  forms[actualStep - 1].classList.remove("hidden");
-
-  if (actualStep === forms.length) {
-    hide(nextButton);
-    show(submitButton);
-  } else if (actualStep === 2) {
-    show(prevButton);
-  }
-  console.log("[END] - Processing next step. Actual step:", actualStep);
+  if (isStepValid(steps[currentStep])) showStep(currentStep + 1);
 }
 
-function submitNewClaim() {}
+showStep(0);
