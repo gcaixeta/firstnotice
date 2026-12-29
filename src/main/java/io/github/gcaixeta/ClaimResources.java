@@ -19,7 +19,7 @@ public class ClaimResources {
   @POST
   @Consumes("application/json")
   @Produces("application/json")
-  public Response openNewClaim(OpenClaimRequest req) {
+  public Response openNewClaim(@Valid OpenClaimRequest req) {
     // criar claim
     Claim claim = claims.createNew(req);
 

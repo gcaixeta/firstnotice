@@ -1,19 +1,29 @@
 package io.github.gcaixeta;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
 @Entity
 public class Claim extends PanacheEntity {
   public String reporterName;
   public String reporterEmail;
+  @Enumerated(EnumType.STRING)
   public RelationToInsured relationToInsured;
+  @Enumerated(EnumType.STRING)
   public PolicySearchType policySearchType;
   public String policySearchValue;
-  public String lossDate;
-  public String lossTime;
+  public LocalDate lossDate;
+  public LocalTime lossTime;
   public String lossLocation;
+  @Column(length = 4000)
   public String description;
+
   public String insuredPlate;
   public String otherPlate;
   public String insuredCarDriver;
